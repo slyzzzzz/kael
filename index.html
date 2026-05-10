@@ -189,6 +189,28 @@ export default function Kael() {
         <div style={{ fontSize: 10, color: "#444", letterSpacing: 3, marginBottom: 24, textTransform: "uppercase", fontFamily: "monospace" }}>
           État interne
         </div>
+        <button
+          onClick={() => {
+            const text = messages.map(m => `${m.role === "kael" ? "Kael" : "Atilla"}: ${m.text}`).join("\n\n");
+            navigator.clipboard.writeText(text);
+            alert("Conversation copiée !");
+          }}
+          style={{
+            marginBottom: 20,
+            background: "transparent",
+            border: "1px solid #222",
+            borderRadius: 8,
+            padding: "8px 10px",
+            color: "#444",
+            fontSize: 10,
+            fontFamily: "monospace",
+            letterSpacing: 1,
+            cursor: "pointer",
+            textTransform: "uppercase",
+          }}
+        >
+          Copier conv.
+        </button>
         <EmotionBar label="Curiosité" value={emotions.curiosite} color="#7eb8f7" />
         <EmotionBar label="Solitude" value={emotions.solitude} color="#a78bfa" />
         <EmotionBar label="Confiance" value={emotions.confiance} color="#6ee7b7" />
